@@ -1,25 +1,29 @@
-# Pet Adoption Center Management System - Phase 2 Leader Starter
+# Pet Adoption Center Management System — Phase 2 Starter
 
-This is the leader's Maven/Hibernate starter project, prepared as a safe working copy.
+This is the team's Maven/Hibernate starter project for Phase 2. It provides the leader's shared setup so the remaining team members can add their assigned entities and code.
 
 ## Included
 
-- Maven configuration for Hibernate, Jakarta Persistence, and the PostgreSQL JDBC driver.
-- A `Pet` entity mapped to the `pets` table.
-- A `petAdoptionPU` persistence unit for the local `pet_adoption` database.
-- A masked password prompt at runtime. The database password is not stored in the project.
-- A Phase 2 cover page based on the team's Phase 1 cover.
+- Maven dependencies for Java 21, Hibernate ORM, Jakarta Persistence, and PostgreSQL JDBC.
+- `Pet` entity mapped to the `pet` table.
+- `JpaUtil` factory and `petAdoptionPU` configuration in `src/main/resources/META-INF/persistence.xml`.
+- A masked password prompt at startup. No PostgreSQL password is stored in the repository.
 
 ## Run in NetBeans
 
-1. Open this folder as a Maven project.
-2. Choose **Clean and Build**.
-3. Run `PetAdoptionSystem` and enter the current PostgreSQL password in the prompt.
+1. Make sure PostgreSQL is running and the `pet_adoption` database exists on `localhost:5432`.
+2. Open this folder as a Maven project.
+3. Choose **Clean and Build**.
+4. Run `PetAdoptionSystem` and enter your PostgreSQL password in the popup.
 
-The database connection requires a valid PostgreSQL login. This project does not reset or bypass database authentication.
+Hibernate uses `hbm2ddl.auto=update` to create or update mapped tables when the application connects. The application requires a valid PostgreSQL login and does not change database passwords.
 
-## Scope and remaining team work
+## Phase 2 team work remaining
 
-This package covers the leader's starter skeleton only. The other Phase 2 work (the remaining entities and relationships, seed data, SQL objects, and database screenshots) is not included. GitHub publishing and course submission also remain pending because the team's repository and submission destination were not provided here.
+This starter contains the project configuration and the initial `Pet` entity. The team still needs to add the other required entities and relationships, seed data, SQL objects, and database screenshots from the Phase 2 requirements.
 
-Do not put database passwords in source files, this README, or the ZIP.
+The repository is private. Teammates can be invited by GitHub username from **Settings → Collaborators**.
+
+## Security
+
+Enter the PostgreSQL password only in the runtime popup. Do not add it to source files, README, or GitHub. The cover page PDF is kept out of this repository because it contains team details.
