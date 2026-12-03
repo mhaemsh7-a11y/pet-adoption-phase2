@@ -8,6 +8,7 @@
         <class>com.team108.petadoption.pet.adoption.system.Pet</class>
         <class>com.team108.petadoption.pet.adoption.system.Adopter</class>
         <class>com.team108.petadoption.pet.adoption.system.Staff</class>
+        <class>com.team108.petadoption.pet.adoption.system.MedicalRecord</class>
         <class>com.team108.petadoption.pet.adoption.system.AdoptionApplication</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
