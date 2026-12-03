@@ -1,12 +1,11 @@
 package com.team108.petadoption.pet.adoption.system;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "pet")
@@ -33,13 +32,47 @@ public class Pet {
 
     @Column(name = "adoption_status", nullable = false, length = 20)
     private String adoptionStatus = "available";
+    
+    @OneToMany(mappedBy = "pet")
+    private List<MedicalRecord> medicalRecords = new ArrayList<>();
+    
+    @OneToMany(mappedBy = "pet")
+    private List<AdoptionApplication> adoptionApplications = new ArrayList<>();
 
+
+    
+    @ManyToMany(mappedBy = "caredPets")
+    private Set<Staff> caretakers = new HashSet<>();
+    
     public Pet() {}
+    
+    public List<AdoptionApplication> getAdoptionApplications() {
+    return adoptionApplications;
+}
 
+    public void setAdoptionApplications(List<AdoptionApplication> adoptionApplications) {
+        this.adoptionApplications = adoptionApplications;
+    }
+    
+    public List<MedicalRecord> getMedicalRecords() {
+        return medicalRecords;
+    }
+
+    public void setMedicalRecords(List<MedicalRecord> medicalRecords) {
+        this.medicalRecords = medicalRecords;
+    }
+    
     public Pet(String name, String species) {
         this.name = name;
         this.species = species;
     }
+    
+    public void setCaretakers(Set<Staff> caretakers) {
+        this.caretakers = caretakers;
+    }
+    
+    public Set<Staff> getCaretakers() {
+        return caretakers;}
 
     public Long getId() { return id; }
     public String getName() { return name; }

@@ -3,6 +3,8 @@ package com.team108.petadoption.pet.adoption.system;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "staff")
@@ -27,7 +29,15 @@ public class Staff {
 
     @Column(name = "hire_date", nullable = false)
     private LocalDate hireDate;
-
+    
+    @ManyToMany
+    @JoinTable(
+        name = "staff_cares_for_pet",
+        joinColumns = @JoinColumn(name = "staff_id"),
+        inverseJoinColumns = @JoinColumn(name = "pet_id")
+    )
+    private Set<Pet> caredPets = new HashSet<>();
+    
     public Staff() {
     }
 
@@ -38,7 +48,15 @@ public class Staff {
         this.salary = salary;
         this.hireDate = hireDate;
     }
-
+    
+    public void setCaredPets(Set<Pet> caredPets) {
+        this.caredPets = caredPets;
+    }
+    
+    public Set<Pet> getCaredPets() {
+        return caredPets;
+    }
+    
     public Long getStaffId() {
         return staffId;
     }
